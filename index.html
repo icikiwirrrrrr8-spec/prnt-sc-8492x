@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshot by Lightshot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: #262626;
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* Header mirip Lightshot */
+    .header {
+      background-color: #1c1c1c;
+      height: 48px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #333;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      color: #e0e0e0;
+    }
+    .feather-icon {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, #b06ab3, #4568dc);
+      border-radius: 50% 0 50% 0;
+      display: inline-block;
+    }
+    /* Area Tengah (Placeholder Gambar Buram) */
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: radial-gradient(circle, #333333 0%, #1f1f1f 100%);
+    }
+    .fake-image-box {
+      width: 80%;
+      max-width: 700px;
+      height: 400px;
+      background-color: #2f2f2f;
+      border: 1px solid #444;
+      border-radius: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #777;
+      font-size: 14px;
+      filter: blur(4px);
+    }
+    /* Pop-up Cookie / Consent */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+    .consent-card {
+      background-color: #ffffff;
+      color: #333333;
+      width: 90%;
+      max-width: 440px;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      text-align: left;
+    }
+    .consent-card h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #111;
+    }
+    .consent-card p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-secondary {
+      background-color: #e4e6eb;
+      color: #333;
+    }
+    .btn-accept {
+      background-color: #6c5ce7;
+      color: #ffffff;
+    }
+    .btn-accept:hover {
+      background-color: #5a4ad1;
+    }
+    /* Video Fullscreen */
+    video {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      background-color: black;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <span class="feather-icon"></span>
+      <span>Lightshot</span>
+    </div>
+    <div style="font-size: 12px; color: #888;">Captured with Lightshot</div>
+  </div>
+
+  <div class="main-content">
+    <div class="fake-image-box">
+      Loading screenshot preview...
+    </div>
+  </div>
+
+  <div class="overlay" id="consentOverlay">
+    <div class="consent-card">
+      <h2>We value your privacy</h2>
+      <p>
+        We use cookies to enhance your browsing experience, serve personalized content, and load shared screenshots properly. By clicking "Accept", you consent to our use of cookies.
+      </p>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="triggerPrank()">Manage Options</button>
+        <button class="btn btn-accept" onclick="triggerPrank()">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <video id="scareVideo" src="jumpscare.mp4" playsinline loop></video>
+
+  <script>
+    function triggerPrank() {
+      const overlay = document.getElementById('consentOverlay');
+      const video = document.getElementById('scareVideo');
+
+      overlay.style.display = 'none';
+      video.style.display = 'block';
+      video.volume = 1.0;
+
+      // Memaksa layar penuh (mendukung berbagai browser)
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen().catch(() => {});
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      }
+
+      video.play();
+    }
+  </script>
+
+</body>
+</html>
